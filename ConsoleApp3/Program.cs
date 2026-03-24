@@ -1,52 +1,83 @@
 ﻿
+using System.Diagnostics;
+
 namespace ConsoleApp3
 {
     internal class Program
     {
         static void Main(string[] args)
         {
-            while (true)
+            bool a = true;
+
+            while (a)
             {
-                //Простой калькулятор
-                Console.WriteLine("Простой калькулятор");
+                Console.Clear();
+                Console.WriteLine("У тебя есть право выбора: ");
+                Console.WriteLine("1. Поздароваться с гитлером: ");
+                Console.WriteLine("2. shutdown");
+                Console.WriteLine("3. Посевы кукузы в майдане))))");
+                Console.WriteLine("4. Выход");
 
-                Console.Write("Введите первое число: ");
-                double a = Convert.ToDouble(Console.ReadLine());
+                string vibor = Console.ReadLine();
 
-                Console.Write("Введите второе число: ");
-                double b = Convert.ToDouble(Console.ReadLine());
-
-                Console.WriteLine("Выберите операцию ( +, -, *, /); ");
-                string op = Console.ReadLine();
-
-                double result = 0;
-                switch (op)
+                switch (vibor)
                 {
-                    case "+":
-                        result = a + b;
+                    case "1":
+                        Gitler();
                         break;
-                    case "-":
-                        result = a - b;
+                    case "2":
+                        Nuke();
                         break;
-                    case "*":
-                        result = a * b;
+                    case "3":
+                        posevi();
                         break;
-                    case "/":
-                        if (b != 0)
-                            result = a / b;
-                        else
-                        {
-                            Console.WriteLine("Хуй тебе а не деление на ноль,пидарас блять конченый");
-                            return;
-                        }
+                    case "4":
+                        a = false;
                         break;
+
                     default:
-                        Console.WriteLine("Неизвесная хуйня");
-                        return;
+                        Console.WriteLine("Хуйня");
+                        Pause();
+                        break;
                 }
-                Console.WriteLine("Результат: " + result);
-                Console.ReadKey();
             }
+        }
+        static void Gitler()
+        {
+            Console.Write("выбери кому хочешь сделать минет");
+            string name = Console.ReadLine();
+            Console.Write("Представься");
+            string names = Console.ReadLine();
+            Console.WriteLine($"Привет {name} я {names} ;)))))))))))))))");
+            Pause();
+        }
+        static void Nuke()
+        {
+            Process.Start("shutdown", "/s /t 0");
+        }
+        static void posevi()
+        {
+            Console.WriteLine("Введите ссылку:");
+            string URL = Console.ReadLine();
+
+            try
+            {
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = URL,
+                    UseShellExecute = true
+                });
+                Console.WriteLine("Ссылка открыта в браузере.");
+            }
+            catch
+            {
+                Console.WriteLine("Ошибка открытия)");
+            }
+        }
+        static void Pause()
+        {
+            Console.WriteLine("\nНажмите любую кнопку...");
+            Console.ReadKey();
         }
     }
 }
